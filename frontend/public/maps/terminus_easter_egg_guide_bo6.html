@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminus Easter Egg — Black Ops 6</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e0a;--surface:#111811;--surface2:#161e16;
+  --green:#3dff6e;--green-dim:#1a7a35;--green-muted:#0d4020;
+  --red:#ff3d3d;--amber:#ffb03d;--border:#1f2f1f;
+  --text:#c8e8c8;--text-muted:#5a7a5a;--text-dim:#8aaa8a;
+  --font-mono:'Share Tech Mono',monospace;
+  --font-display:'Barlow Condensed',sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font-mono);font-size:13px;line-height:1.6;min-height:100vh}
+.wrapper{max-width:800px;margin:0 auto;padding:1.5rem 1rem}
+.header{text-align:center;border:1px solid var(--green-dim);padding:1.5rem;margin-bottom:1.5rem;position:relative}
+.header::before{content:'// CLASSIFIED //';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 12px;color:var(--green-dim);font-size:11px;letter-spacing:4px}
+.header-tag{font-size:11px;color:var(--text-muted);letter-spacing:3px;margin-bottom:8px}
+.header h1{font-family:var(--font-display);font-size:clamp(28px,5vw,52px);font-weight:700;color:var(--green);letter-spacing:2px;line-height:1;text-transform:uppercase}
+.header h2{font-family:var(--font-display);font-size:clamp(16px,3vw,24px);font-weight:400;color:var(--text-dim);letter-spacing:4px;text-transform:uppercase;margin-top:4px}
+.header-meta{display:flex;gap:1.5rem;justify-content:center;margin-top:1rem;font-size:11px;color:var(--text-muted)}
+.header-meta span{color:var(--amber)}
+.nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:4px;margin-bottom:1.5rem}
+.nav-btn{background:var(--surface);border:1px solid var(--border);color:var(--text-muted);padding:8px 4px;cursor:pointer;font-family:var(--font-mono);font-size:11px;text-align:center;transition:all .2s;letter-spacing:1px;text-transform:uppercase}
+.nav-btn:hover{border-color:var(--green-dim);color:var(--text)}
+.nav-btn.active{background:var(--green-muted);border-color:var(--green);color:var(--green)}
+.step-num{display:block;font-family:var(--font-display);font-size:20px;font-weight:700;color:inherit;line-height:1}
+.panel{display:none}
+.panel.active{display:block}
+.step-header{border-left:3px solid var(--green);padding:12px 16px;background:var(--surface);margin-bottom:1rem}
+.step-header .step-label{font-size:11px;color:var(--green-dim);letter-spacing:3px;text-transform:uppercase}
+.step-header h3{font-family:var(--font-display);font-size:clamp(20px,4vw,32px);font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px;line-height:1.1;margin-top:2px}
+.tip-box{background:var(--surface);border:1px solid var(--border);padding:12px 14px;margin-bottom:8px;position:relative}
+.tip-box::before{content:attr(data-label);position:absolute;top:-9px;left:12px;background:var(--surface);padding:0 8px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.tip-box.warn::before{color:var(--amber)}
+.tip-box.danger::before{color:var(--red)}
+.tip-box.info::before{color:var(--green-dim)}
+.tip-box.warn{border-color:rgba(255,176,61,.3)}
+.tip-box.danger{border-color:rgba(255,61,61,.3)}
+.tip-box.info{border-color:var(--green-dim)}
+.task-list{list-style:none;margin-bottom:1rem}
+.task-list li{padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;cursor:pointer;transition:opacity .2s}
+.task-list li:last-child{border-bottom:none}
+.task-list li.done{opacity:.4;text-decoration:line-through;color:var(--text-muted)}
+.task-check{width:16px;height:16px;border:1px solid var(--green-dim);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--green);transition:background .2s}
+.task-list li.done .task-check{background:var(--green-muted)}
+.task-num{color:var(--green-dim);min-width:20px}
+.phase-bar{display:flex;gap:4px;margin-bottom:1rem}
+.phase{flex:1;border:1px solid var(--border);padding:8px;text-align:center}
+.phase.active-phase{border-color:var(--red);background:rgba(255,61,61,.07)}
+.phase-label{font-size:10px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;display:block}
+.phase-name{font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--text-dim);display:block;margin-top:2px}
+.phase.active-phase .phase-name{color:var(--red)}
+.tag{display:inline-block;background:var(--green-muted);border:1px solid var(--green-dim);color:var(--green);font-size:10px;padding:2px 8px;letter-spacing:1px;text-transform:uppercase;margin-right:4px;margin-bottom:4px}
+.tag.red{background:rgba(255,61,61,.1);border-color:rgba(255,61,61,.4);color:var(--red)}
+.tag.amber{background:rgba(255,176,61,.1);border-color:rgba(255,176,61,.4);color:var(--amber)}
+.progress-bar{background:var(--surface);border:1px solid var(--border);height:6px;margin-bottom:1.5rem}
+.progress-fill{height:100%;background:var(--green-dim);transition:width .4s}
+.progress-label{font-size:10px;color:var(--text-muted);text-align:right;margin-top:4px;letter-spacing:1px}
+.footer{text-align:center;padding:1rem;border-top:1px solid var(--border);margin-top:1.5rem;font-size:11px;color:var(--text-muted);letter-spacing:2px}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.setup-card{background:var(--surface2);border:1px solid var(--border);padding:10px 12px}
+.setup-card .sc-label{font-size:10px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.setup-card .sc-val{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="header-tag">BLACK OPS 6 — ZOMBIES</div>
+    <h1>Terminus</h1>
+    <h2>Easter Egg — Guida Completa</h2>
+    <div class="header-meta">
+      <span>STEP: <span>6</span></span>
+      <span>DIFFICOLTÀ: <span>ALTA</span></span>
+      <span>GIOCATORI: <span>1–4</span></span>
+    </div>
+  </div>
+
+  <div id="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="progress-label" id="prog-label">0 / 0 obiettivi completati</div>
+  </div>
+
+  <div class="nav" id="nav">
+    <button class="nav-btn active" onclick="showPanel(0)"><span class="step-num">0</span>Setup</button>
+    <button class="nav-btn" onclick="showPanel(1)"><span class="step-num">1</span>DRI-11</button>
+    <button class="nav-btn" onclick="showPanel(2)"><span class="step-num">2</span>Trappola</button>
+    <button class="nav-btn" onclick="showPanel(3)"><span class="step-num">3</span>Codice</button>
+    <button class="nav-btn" onclick="showPanel(4)"><span class="step-num">4</span>Connettori</button>
+    <button class="nav-btn" onclick="showPanel(5)"><span class="step-num">5</span>Boe</button>
+    <button class="nav-btn" onclick="showPanel(6)"><span class="step-num">6</span>Boss</button>
+  </div>
+
+  <div id="panel-0" class="panel active">
+    <div class="step-header">
+      <div class="step-label">// Pre-requisiti //</div>
+      <h3>Setup iniziale</h3>
+    </div>
+    <div class="setup-grid">
+      <div class="setup-card">
+        <div class="sc-label">Arma consigliata</div>
+        <div class="sc-val">Fucile d'assalto</div>
+      </div>
+      <div class="setup-card">
+        <div class="sc-label">GobbleGum</div>
+        <div class="sc-val">Indifferenza</div>
+      </div>
+    </div>
+    <div class="tip-box info" data-label="// consiglio //">
+      L'Indifferenza rende gli zombie ignari della tua presenza per 30 secondi — fondamentale nelle fasi più caotiche.
+    </div>
+    <ul class="task-list" id="tasks-0">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span>Acquista un fucile d'assalto e portalo al Pack-a-Punch</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span>Procurati la GobbleGum Indifferenza</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span>Accumula almeno 5.000 punti essenza (servono per PEC)</li>
+    </ul>
+  </div>
+
+  <div id="panel-1" class="panel">
+    <div class="step-header">
+      <div class="step-label">// Step 1 //</div>
+      <h3>DRI-11 Beamsmasher</h3>
+    </div>
+    <div class="tip-box warn" data-label="// alternativa //">
+      Puoi ottenere la Wonder Weapon dalla cassa misteriosa, ma costruirla è molto più affidabile.
+    </div>
+    <ul class="task-list" id="tasks-1">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span>Monta la mod munizioni <strong>Cavo Inerte</strong> sull'arma</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span>Fai muovere la piattaforma del Pack-a-Punch e spara ai <strong>3 pannelli elettrici</strong>: finestra, fianco, muro</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span>Vai verso il Juggernog e spara agli altri <strong>2 pannelli</strong> per aprire la porta</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span>Elimina lo zombie nella stanza: dropperà la <strong>Chiave Elettronica</strong> (Pezzo 1)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">05</span>Interagisci con i 3 computer: <strong>X</strong> (vicino tunnel) → <strong>Y</strong> (Quick Revive) → <strong>Z</strong> (lato strada)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">06</span>Nella stanza del reattore, apri la valigetta con una <strong>mano zombie</strong>: ottieni il Risonatore Multifasico</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">07</span>Raccogli l'altro oggetto sul tavolo nella stanza limitrofa</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">08</span>Inserisci i pezzi nel computer e ottieni il codice da PEC (<strong>5.000 punti</strong>)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">09</span>Inserisci il codice → aspetta 1-2 round → raccogli il Risonatore</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">10</span>Isola 1 — Sfera <strong>BLU</strong>: piazza risonatore, elimina zombie blu, porta sfera × 2</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">11</span>Isola 2 — Sfera <strong>VERDE</strong>: ripeti procedimento con zombie verde × 2</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">12</span>Isola 3 — Sfera <strong>VIOLA</strong>: ripeti → lo schermo bianca → raccogli munizioni CMA</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">13</span>Torna al banco da lavoro e costruisci il <strong>DRI-11 Beamsmasher</strong></li>
+    </ul>
+    <div class="tip-box danger" data-label="// attenzione //">
+      Non dimenticare il Risonatore sull'isola! Recuperalo sempre prima di spostarti.
+    </div>
+  </div>
+
+  <div id="panel-2" class="panel">
+    <div class="step-header">
+      <div class="step-label">// Step 2 //</div>
+      <h3>Trappola e Disco Fisso</h3>
+    </div>
+    <ul class="task-list" id="tasks-2">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span>Fai il Pack-a-Punch al Beamsmasher</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span>Individua la <strong>trappola corretta</strong> tra le 3 disponibili — quella con il <strong>tesserino sul pavimento</strong></li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span>Attiva la trappola e spara con il Beamsmasher ai tentacoli</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span>Raccogli il <strong>Disco Fisso</strong> rilasciato e portalo a PEC</li>
+    </ul>
+    <div class="tip-box info" data-label="// posizioni trappole //">
+      Le 3 trappole si trovano in: stanza Juggernog · lato sinistro laboratorio · lato destro laboratorio
+    </div>
+  </div>
+
+  <div id="panel-3" class="panel">
+    <div class="step-header">
+      <div class="step-label">// Step 3 //</div>
+      <h3>Numeri e Codice</h3>
+    </div>
+    <div class="tip-box warn" data-label="// random //">
+      I valori cambiano ad ogni partita. Segnateli prima di inserire il codice!
+    </div>
+    <ul class="task-list" id="tasks-3">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span>Stanza Quick Revive: guarda l'<strong>orologio</strong> → segna l'ora della lancetta (= prima cifra)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span>Ingresso sala inferiore, sinistra: guarda la <strong>carta da gioco</strong> (= seconda cifra)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span>Altra parte dell'isola: trova il <strong>cartello con numero</strong> (= terza cifra)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span>Vai al centro del laboratorio e inserisci il <strong>codice a 3 cifre</strong> nella Gabbia Centrale</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">05</span>Tutti i giocatori interagiscono <strong>simultaneamente</strong> con le valvole (4 valvole, 1 per giocatore)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">06</span>Sopravvivi alla Mini Boss Fight contro l'<strong>Amalgamo Speciale</strong> nell'area del laboratorio</li>
+    </ul>
+    <div class="tip-box danger" data-label="// pericolo //">
+      Non fare il giro inverso rispetto agli altri giocatori durante la Boss Fight — verrai eliminato immediatamente.
+    </div>
+  </div>
+
+  <div id="panel-4" class="panel">
+    <div class="step-header">
+      <div class="step-label">// Step 4 //</div>
+      <h3>Connettori Nodali</h3>
+    </div>
+    <ul class="task-list" id="tasks-4">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span>Nel laboratorio, scendi nell'acqua sottostante e raccogli il <strong>tesserino sul fondo</strong></li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span>Prendi una zattera e raggiungi il <strong>relitto della nave</strong></li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span>Entra nella spaccatura → scala a destra → stanza nascosta con <strong>2 Connettori Nodali</strong></li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span>Raccogli i connettori (non puoi correre) → sopravvivi al lockdown (4 finestre, pochi zombie)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">05</span>Torna alla zattera e inserisci i connettori nei <strong>2 punti corretti</strong> (cambiano a ogni partita)</li>
+    </ul>
+    <div class="tip-box info" data-label="// posizioni possibili //">
+      3 posizioni disponibili: riva dell'isola · sotto la grande costruzione della base · galleria Speed Cola (lato destro muro)
+    </div>
+  </div>
+
+  <div id="panel-5" class="panel">
+    <div class="step-header">
+      <div class="step-label">// Step 5 //</div>
+      <h3>Boe Radio e Disinnesco Bombe</h3>
+    </div>
+    <ul class="task-list" id="tasks-5">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span>Aspetta che il dialogo finisca → ricevi il <strong>Dispositivo di Hacking</strong> da PEC</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span>Raggiungi la prima <strong>Boa Radio</strong> e tieni premuto l'interazione per hackerarla</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span><span class="tag amber">⏱ 2 MIN</span> Hackerare le altre 2 Boe Radio nel tempo limite</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span>Schermo bianco → <span class="tag red">CORRI</span> al laboratorio! Hai solo <strong>5 minuti</strong></li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">05</span>Bomba 1: finestra piano inferiore del laboratorio (10 sec. disinnesco)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">06</span>Bomba 2: finestra più avanti, lato muro</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">07</span>Bomba 3: finestra piano superiore rispetto al Melmacchiato</li>
+    </ul>
+    <div class="tip-box danger" data-label="// game over //">
+      Se le bombe esplodono = Game Over istantaneo. Durante il disinnesco fatti coprire o usa scimmietta / LT-53 / potenziamento da campo.
+    </div>
+  </div>
+
+  <div id="panel-6" class="panel">
+    <div class="step-header">
+      <div class="step-label">// Step 6 — Finale //</div>
+      <h3>Boss Fight — Paziente 13</h3>
+    </div>
+    <div class="setup-grid">
+      <div class="setup-card">
+        <div class="sc-label">Arma</div>
+        <div class="sc-val">PaP Liv.3 Leggendaria</div>
+      </div>
+      <div class="setup-card">
+        <div class="sc-label">Oggetto chiave</div>
+        <div class="sc-val">Elicottero d'Assalto</div>
+      </div>
+    </div>
+    <div class="phase-bar">
+      <div class="phase"><span class="phase-label">Fase 1</span><span class="phase-name">Punto debole</span></div>
+      <div class="phase"><span class="phase-label">Fase 2</span><span class="phase-name">Bocca + Tentacoli</span></div>
+      <div class="phase active-phase"><span class="phase-label">Fase 3</span><span class="phase-name">Occhi — Finale</span></div>
+    </div>
+    <ul class="task-list" id="tasks-6">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span>Interagisci con la porta accanto al Melmacchiato per accedere alla Boss Arena</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span><span class="tag">FASE 1</span> Posizionati davanti al boss → lui si ferma ad attaccare → spara alla <strong>zona rossa</strong>, poi scatta di lato per evitare i tentacoli</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span>Al 33% di vita tolto → boss si ritira → arrivano i <strong>Laceranti</strong></li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span><span class="tag">FASE 2</span> Spara alla <strong>bocca</strong> → poi tentacolo <strong>destro</strong> → poi tentacolo <strong>sinistro</strong> → torna al punto debole</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">05</span>Non cadere in acqua: il boss ti elimina in pochi secondi se ti affaccia sopra di te</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">06</span>Al 66% di vita tolto → boss si ritira → arrivano gli <strong>Amalgami</strong></li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">07</span><span class="tag">FASE 3</span> Boss blocca i lati → buttati in acqua per raggiungere il retro</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">08</span>Attacco palla di energia: <strong>nasconditi subito dietro un riparo</strong> o vieni abbattuto</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">09</span>Attiva <strong>Indifferenza</strong> → poi chiama l'<strong>Elicottero d'Assalto</strong> (toglie ~20% vita in un uso solo)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">10</span>Punto debole Fase 3 = <strong>occhi illuminati</strong>. Concentra il fuoco lì fino all'eliminazione</li>
+    </ul>
+    <div class="tip-box warn" data-label="// loadout consigliato //">
+      Kit di auto-animazione · Esche / Scimmiette / LT-53 · Elicottero d'Assalto (uno a testa!) · GobbleGum Indifferenza
+    </div>
+  </div>
+
+  <div class="footer">// TERMINUS EASTER EGG — BLACK OPS 6 ZOMBIES // GUIDA COMPLETA //</div>
+</div>
+
+<script>
+var totalTasks=0,doneTasks=0;
+function countAll(){
+  var all=document.querySelectorAll('.task-list li');
+  totalTasks=all.length;
+  doneTasks=document.querySelectorAll('.task-list li.done').length;
+  updateProgress();
+}
+function updateProgress(){
+  var pct=totalTasks>0?Math.round(doneTasks/totalTasks*100):0;
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-label').textContent=doneTasks+' / '+totalTasks+' obiettivi completati';
+}
+function toggleTask(el){
+  el.classList.toggle('done');
+  var check=el.querySelector('.task-check');
+  check.textContent=el.classList.contains('done')?'✓':'';
+  doneTasks=document.querySelectorAll('.task-list li.done').length;
+  updateProgress();
+}
+function showPanel(idx){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});
+  document.getElementById('panel-'+idx).classList.add('active');
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+}
+countAll();
+</script>
+</body>
+</html>

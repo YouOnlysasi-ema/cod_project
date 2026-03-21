@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Excavation — Easter Egg — Black Ops 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:           #06050e;
+  --stone:        #0d0b1a;
+  --stone2:       #121020;
+  --stone3:       #181528;
+  --border:       #2a2242;
+  --border-mid:   #3d3060;
+  --border-bright:#5a4a88;
+
+  --eldritch:     #4ade80;
+  --eldritch-dim: #16653a;
+  --eldritch-deep:#041910;
+
+  --gold:         #d97706;
+  --gold-light:   #fcd34d;
+  --gold-pale:    #fef3c7;
+
+  --blood:        #b91c1c;
+  --blood-dim:    #7f1d1d;
+
+  --void:         #a78bfa;
+  --void-mid:     #7c3aed;
+  --void-dim:     #4c1d95;
+  --void-deep:    #1a1133;
+
+  --text:         #d4c9b8;
+  --text-muted:   #6b5e80;
+  --text-dim:     #9b8aac;
+
+  --font-title:   'Cinzel Decorative', serif;
+  --font-head:    'Cinzel', serif;
+  --font-body:    'IM Fell English', Georgia, serif;
+  --font-mono:    'Share Tech Mono', monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 15% 0%,   rgba(124,58,237,.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(74,222,128,.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%,  rgba(124,58,237,.03) 0%, transparent 70%);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.75;
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+}
+
+.wrapper { max-width: 840px; margin: 0 auto; }
+
+/* ─── HEADER ─────────────────────────────── */
+.header {
+  text-align: center;
+  padding: 2.5rem 2rem 2rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-mid);
+  background: var(--stone);
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(124,58,237,.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 110%, rgba(74,222,128,.08) 0%, transparent 55%);
+  pointer-events: none;
+}
+/* Cracked-stone top border accent */
+.header::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right,
+    transparent 0%, var(--void-mid) 20%,
+    var(--gold) 50%,
+    var(--void-mid) 80%, transparent 100%);
+  opacity: .7;
+}
+.header > * { position: relative; z-index: 1; }
+
+.header-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.header h1 {
+  font-family: var(--font-title);
+  font-size: clamp(28px, 6vw, 58px);
+  font-weight: 900;
+  color: var(--gold-light);
+  text-shadow:
+    0 0 30px rgba(217,119,6,.5),
+    0 0 70px rgba(217,119,6,.2),
+    0 2px 4px rgba(0,0,0,.8);
+  letter-spacing: 4px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.header-sigil {
+  display: block;
+  font-size: 22px;
+  color: var(--void);
+  letter-spacing: 14px;
+  margin: 10px 0 12px;
+  animation: pulse-sigil 5s ease-in-out infinite;
+  user-select: none;
+}
+@keyframes pulse-sigil {
+  0%,100%{ opacity:.35; text-shadow:none; }
+  50%    { opacity:.85; text-shadow:0 0 22px rgba(124,58,237,.7); }
+}
+.header h2 {
+  font-family: var(--font-head);
+  font-size: clamp(12px, 2.5vw, 17px);
+  font-weight: 400;
+  color: var(--text-dim);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.header-meta {
+  display: flex;
+  gap: 1.8rem;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.header-meta strong { color: var(--gold); }
+
+/* ─── PROGRESS BAR ───────────────────────── */
+.progress-wrap { margin-bottom: 1.5rem; }
+.progress-bar {
+  height: 5px;
+  background: var(--stone2);
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--eldritch-dim), var(--eldritch));
+  box-shadow: 0 0 10px rgba(74,222,128,.45);
+  transition: width .5s ease;
+}
+.progress-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* ─── NAV ─────────────────────────────────── */
+.nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 4px;
+  margin-bottom: 1.5rem;
+}
+.nav-btn {
+  background: var(--stone2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 9px 4px 8px;
+  cursor: pointer;
+  font-family: var(--font-head);
+  font-size: 10px;
+  text-align: center;
+  transition: all .2s;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.nav-btn:hover { border-color: var(--border-bright); color: var(--text); }
+.nav-btn.active {
+  background: var(--void-deep);
+  border-color: var(--void-mid);
+  color: var(--gold-light);
+  box-shadow: inset 0 0 16px rgba(124,58,237,.15);
+}
+.nav-step-num {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 2px;
+  color: inherit;
+}
+
+/* ─── PANELS ──────────────────────────────── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ─── STEP HEADER ─────────────────────────── */
+.step-header {
+  border-left: 3px solid var(--void-mid);
+  padding: 12px 18px;
+  background: var(--stone2);
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+.step-header::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--eldritch-dim), transparent);
+  opacity: .5;
+}
+.step-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--void);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.step-header h3 {
+  font-family: var(--font-head);
+  font-size: clamp(18px, 4vw, 30px);
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+/* ─── SETUP GRID ──────────────────────────── */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+.setup-card {
+  background: var(--stone3);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+}
+.setup-card .sc-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.setup-card .sc-val {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* ─── TASK LIST ───────────────────────────── */
+.task-list { list-style: none; margin-bottom: 1rem; }
+.task-list li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.task-list li:last-child { border-bottom: none; }
+.task-list li.done { opacity: .32; text-decoration: line-through; color: var(--text-muted); }
+.task-check {
+  width: 16px; height: 16px;
+  border: 1px solid var(--border-mid);
+  flex-shrink: 0;
+  margin-top: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  color: var(--eldritch);
+  transition: background .2s;
+}
+.task-list li.done .task-check {
+  background: var(--eldritch-deep);
+  border-color: var(--eldritch-dim);
+}
+.task-num {
+  color: var(--void);
+  min-width: 22px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* ─── TIP BOXES ───────────────────────────── */
+.tip-box {
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  position: relative;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.tip-box::before {
+  content: attr(data-label);
+  position: absolute;
+  top: -9px; left: 12px;
+  padding: 0 8px;
+  background: var(--stone);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.tip-box.warn   { background:rgba(217,119,6,.07); border:1px solid rgba(217,119,6,.3); }
+.tip-box.warn::before   { color:var(--gold); }
+.tip-box.danger { background:rgba(185,28,28,.10); border:1px solid rgba(185,28,28,.35); }
+.tip-box.danger::before { color:#ef4444; }
+.tip-box.info   { background:rgba(124,58,237,.08); border:1px solid rgba(124,58,237,.3); }
+.tip-box.info::before   { color:var(--void); }
+.tip-box.arcane { background:rgba(74,222,128,.05); border:1px solid rgba(74,222,128,.2); }
+.tip-box.arcane::before { color:var(--eldritch); }
+
+/* ─── TAGS ────────────────────────────────── */
+.tag {
+  display: inline-block;
+  background: var(--void-deep);
+  border: 1px solid rgba(124,58,237,.45);
+  color: var(--void);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 2px 7px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.tag.amber { background:rgba(217,119,6,.1);  border-color:rgba(217,119,6,.4); color:var(--gold); }
+.tag.red   { background:rgba(185,28,28,.1);  border-color:rgba(185,28,28,.4); color:#ef4444; }
+.tag.green { background:var(--eldritch-deep);border-color:rgba(74,222,128,.3);color:var(--eldritch); }
+
+/* ─── PHASE CARDS ─────────────────────────── */
+.phase-grid { display: grid; gap: 6px; margin-bottom: 1rem; }
+.phase-card {
+  background: var(--stone2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-bright);
+  padding: 12px 16px;
+}
+.phase-card.danger-phase {
+  border-left-color: var(--blood);
+  background: rgba(185,28,28,.06);
+}
+.phase-card h4 {
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.phase-card.danger-phase h4 { color: #f87171; }
+.phase-card p { font-size: 13px; line-height: 1.65; }
+
+/* ─── ORNAMENTAL DIVIDER ──────────────────── */
+.divider {
+  text-align: center;
+  margin: 1.8rem 0;
+  font-size: 20px;
+  letter-spacing: 10px;
+  color: var(--border-bright);
+  opacity: .7;
+  user-select: none;
+}
+
+/* ─── FOOTER ──────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 1.2rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+/* ─── RESPONSIVE ──────────────────────────── */
+@media (max-width: 500px) {
+  body { padding: 1rem 0.7rem 2rem; }
+  .header { padding: 1.5rem 1rem; }
+  .parchment { padding: 1.5rem 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- HEADER                                         -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="header">
+    <div class="header-eyebrow">Black Ops 6 — Zombies — Guida Completa</div>
+    <h1>The Excavation</h1>
+    <span class="header-sigil">⧖ ☽ ✦ ⊗ ✦ ☽ ⧗</span>
+    <h2>Easter Egg — L'Ascesa di Xel'tharoth</h2>
+    <div class="header-meta">
+      <span><strong>STEP:</strong> 6</span>
+      <span><strong>DIFFICOLTÀ:</strong> MOLTO ALTA</span>
+      <span><strong>GIOCATORI:</strong> 1–4</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- PROGRESS                                       -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="progress-label" id="prog-label">0 / 0 obiettivi completati</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- NAV                                            -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="nav" id="nav">
+    <button class="nav-btn active" onclick="showPanel(0)"><span class="nav-step-num">0</span>Setup</button>
+    <button class="nav-btn" onclick="showPanel(1)"><span class="nav-step-num">I</span>Wonder W.</button>
+    <button class="nav-btn" onclick="showPanel(2)"><span class="nav-step-num">II</span>Sigilli</button>
+    <button class="nav-btn" onclick="showPanel(3)"><span class="nav-step-num">III</span>Proiezione</button>
+    <button class="nav-btn" onclick="showPanel(4)"><span class="nav-step-num">IV</span>Convergenza</button>
+    <button class="nav-btn" onclick="showPanel(5)"><span class="nav-step-num">V</span>Camere</button>
+    <button class="nav-btn" onclick="showPanel(6)"><span class="nav-step-num">VI</span>Boss</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- PANEL 0 — SETUP                                -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div id="panel-0" class="panel active">
+    <div class="step-header">
+      <div class="step-label">⟁ Pre-Requisiti ⟁</div>
+      <h3>Setup Iniziale</h3>
+    </div>
+    <div class="setup-grid">
+      <div class="setup-card">
+        <div class="sc-label">Arma Consigliata</div>
+        <div class="sc-val">Fucile d'Assalto / Mitragliatrice</div>
+      </div>
+      <div class="setup-card">
+        <div class="sc-label">GobbleGum Chiave</div>
+        <div class="sc-val">Indifferenza</div>
+      </div>
+      <div class="setup-card">
+        <div class="sc-label">GobbleGum Extra</div>
+        <div class="sc-val">Collezione Completa</div>
+      </div>
+      <div class="setup-card">
+        <div class="sc-label">PaP Consigliato</div>
+        <div class="sc-val">Livello 2+ dal Round 10</div>
+      </div>
+    </div>
+    <div class="tip-box info" data-label="⊗ nota arcana ⊗">
+      Questa mappa è pervasa dall'influenza degli Apothicon. La pressione psichica si intensifica con il passare dei round: resta sempre in movimento e non isolarti negli angoli degli scavi sotterranei.
+    </div>
+    <ul class="task-list" id="tasks-0">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span>Procurati un fucile d'assalto o una mitragliatrice e portalo al Pack-a-Punch al più presto</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span>Accumula la GobbleGum <strong>Indifferenza</strong> — sarà fondamentale durante la Boss Fight</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span>Apri il passaggio verso gli scavi profondi situato vicino al Quick Revive</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span>Attiva il Pack-a-Punch e potenzia l'arma almeno una volta prima di iniziare lo Step I</li>
+    </ul>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- PANEL 1 — WONDER WEAPON                        -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div id="panel-1" class="panel">
+    <div class="step-header">
+      <div class="step-label">⟁ Step I ⟁</div>
+      <h3>Il Frammento di Stella Nera</h3>
+    </div>
+    <div class="tip-box warn" data-label="⊗ alternativa ⊗">
+      Puoi tentare la cassa misteriosa con un po' di fortuna, ma costruire l'arma è il metodo più affidabile. Le posizioni dei pezzi sono fisse nelle rispettive zone.
+    </div>
+    <ul class="task-list" id="tasks-1">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span><strong>Pezzo 1 — Cellula di Materia Oscura:</strong> scavi profondi → tavolo da lavoro abbandonato vicino alle incisioni aliene sulla parete → contenitore di vetro incrinato sul tavolo</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span><strong>Pezzo 2 — Ricevitore Apothicon:</strong> sala principale del tempio → spara al <strong>cristallo viola pulsante</strong> tra i quattro pendenti dal soffitto (gli altri tre sono gialli e stabili) → raccoglilo quando cade</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span><strong>Pezzo 3 — Catalizzatore Stellare:</strong> elimina il <strong>Custode degli Scavi</strong> (nemico speciale con aura viola, presente nel corridoio degli scavi dal Round 8+) → raccogli il drop <strong>prima che svanisca</strong></li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span>Porta tutti e tre i pezzi al <strong>banco da lavoro del campo base</strong> (stanza dello Speed Cola)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">05</span>Monta i pezzi nell'ordine corretto: <strong>Cellula → Ricevitore → Catalizzatore</strong> per forgiare il Frammento di Stella Nera</li>
+    </ul>
+    <div class="tip-box danger" data-label="⊗ pericolo ⊗">
+      Il Catalizzatore svanisce in pochi secondi dalla morte del Custode. Non restare imbrigliato nella mischia quando lo abbatti — tieniti libero per raccoglierlo immediatamente.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- PANEL 2 — SIGILLI APOTHICON                    -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div id="panel-2" class="panel">
+    <div class="step-header">
+      <div class="step-label">⟁ Step II ⟁</div>
+      <h3>I Sigilli degli Apothicon</h3>
+    </div>
+    <div class="tip-box arcane" data-label="⊗ metodo ⊗">
+      Usa il <strong>fuoco alternativo</strong> (materia oscura) del Frammento di Stella Nera tenendo premuto il tasto di fuoco. Ogni sigillo, inciso nella roccia della mappa, scintillerà di viola intenso a conferma dell'attivazione. I quattro sigilli possono essere attivati in qualsiasi ordine.
+    </div>
+    <ul class="task-list" id="tasks-2">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span><span class="tag green">Vuoto</span> <strong>Campo base</strong> — grande pietra nera vicino al Juggernog → sopravvivenza: zombie ordinari + vermin. Difficoltà bassa</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span><span class="tag">Mente</span> <strong>Tempio principale</strong> — colonna sinistra all'ingresso della sala del rituale → sopravvivenza: zombie veloci + parassiti. Difficoltà media</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span><span class="tag amber">Sangue</span> <strong>Corridoio scavi sotterranei</strong> — muro di fronte alla camera oscura → sopravvivenza: <strong>un Custode degli Scavi</strong> + zombie. Elimina il custode per primo. Difficoltà media-alta</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span><span class="tag red">Cosmo</span> <strong>Sito scavo esterno</strong> — pilastro in cima alle impalcature metalliche → sopravvivenza: zombie da tutte le direzioni + dopple Gast. Difficoltà alta — assicurati di avere le spalle coperte</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">05</span>Tutti e quattro i sigilli illuminati di viola costante = step completato</li>
+    </ul>
+    <div class="tip-box warn" data-label="⊗ ordine consigliato ⊗">
+      Procedi dall'interno verso l'esterno — campo base → tempio → corridoio → impalcature — così affronti le sopravvivenze in difficoltà crescente senza sorprese.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- PANEL 3 — PROIEZIONE STELLARE                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div id="panel-3" class="panel">
+    <div class="step-header">
+      <div class="step-label">⟁ Step III ⟁</div>
+      <h3>La Proiezione Stellare</h3>
+    </div>
+    <div class="tip-box info" data-label="⊗ nota ⊗">
+      La sequenza corretta degli affreschi <strong>cambia ad ogni partita</strong>. Annota i tre indizi prima di interagire con la proiezione — un errore ti costerà un intero round.
+    </div>
+    <ul class="task-list" id="tasks-3">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span>Torna alla sala principale del tempio: al centro del pavimento sarà visibile la <strong>Mappa Stellare</strong> che pulsa lentamente di viola</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span><strong>Indizio 1 —</strong> cerca il <strong>frammento di diario dello studioso</strong> sul tavolo del campo base → annota l'ordine degli elementi indicato</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span><strong>Indizio 2 —</strong> cerca l'<strong>iscrizione numerica</strong> incisa sotto l'affresco con il simbolo dell'occhio nel tempio</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span><strong>Indizio 3 —</strong> osserva la <strong>sequenza di luci lampeggianti</strong> emessa dal cristallo pendente nella sala del tempio</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">05</span>Interagisci con la Proiezione Stellare, poi attiva i <strong>quattro affreschi nella sequenza corretta</strong> (tieni premuto il tasto interazione ~2 secondi su ciascuno)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">06</span>Sequenza corretta → fascio di luce verso il soffitto + dialogo automatico tra i personaggi → step completato</li>
+    </ul>
+    <div class="tip-box danger" data-label="⊗ errore ⊗">
+      Sequenza sbagliata = suono acuto di avviso. Dovrai aspettare un intero round prima di riprovare. Non agire finché non sei certo della combinazione.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- PANEL 4 — CONVERGENZA DEGLI OCCHI              -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div id="panel-4" class="panel">
+    <div class="step-header">
+      <div class="step-label">⟁ Step IV ⟁</div>
+      <h3>La Convergenza degli Occhi</h3>
+    </div>
+    <div class="tip-box info" data-label="⊗ nota ⊗">
+      Dopo il dialogo della Proiezione Stellare, tre occhi di pietra luminosi compaiono sui muri della sala del tempio: uno rosso, uno giallo, uno verde. L'ordine in cui caricarli è indicato dagli stessi indizi usati al passo precedente.
+    </div>
+    <ul class="task-list" id="tasks-4">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span>Imbraccia il Frammento di Stella Nera e usa il fuoco alternativo eliminando zombie nelle vicinanze di ogni occhio (~10 eliminazioni per caricarlo)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span>Carica gli occhi nell'<strong>ordine corretto</strong> appreso dagli indizi (es. rosso → verde → giallo)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span>Occhio carico = si chiude emettendo un bagliore intenso. Ripeti per tutti e tre prima di passare al prossimo</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span>I tre fasci di luce convergono al centro → <strong>sfera di energia fluttuante</strong> appare sull'altare</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">05</span>Tutti i giocatori interagiscono <strong>simultaneamente</strong> con i quattro bracieri agli angoli dell'altare</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">06</span>L'altare si apre → <strong>Mini Boss Fight</strong> contro il <em>Sacerdote Corrotto</em> — versione potenziata del Custode con aura apothicon. Ha tanta vita ma si muove lentamente: concentra il fuoco</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">07</span>Sacerdote Corrotto eliminato → raccogli la <strong>Lastra Apothicon</strong> dalla cavità aperta nell'altare</li>
+    </ul>
+    <div class="tip-box danger" data-label="⊗ pericolo ⊗">
+      Non girare in senso inverso rispetto agli altri giocatori intorno all'altare durante la Mini Boss Fight — verrai abbattuto sul colpo, esattamente come nella Gabbia Centrale di Terminus.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- PANEL 5 — TRE CAMERE OSCURE                    -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div id="panel-5" class="panel">
+    <div class="step-header">
+      <div class="step-label">⟁ Step V ⟁</div>
+      <h3>Le Tre Camere Oscure</h3>
+    </div>
+    <div class="tip-box warn" data-label="⊗ regola fondamentale ⊗">
+      Mentre trasporti l'energia tra le statue e le camere, <strong>non puoi subire più di 3 colpi</strong>. Al terzo colpo l'energia si disperde e dovrai ripetere l'intero step da capo per quella camera.
+    </div>
+    <ul class="task-list" id="tasks-5">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span><strong>Camera 1:</strong> corridoio scavi profondi, passata la porta da 2.000 punti → posiziona la Lastra sul supporto al centro → aspetta la visione → <strong>memorizza o fotografa il simbolo mostrato</strong></li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span><strong>Camera 2:</strong> rampa di scale dal tempio verso la zona allagata degli scavi → stessa procedura → memorizza il secondo simbolo</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span><strong>Camera 3:</strong> zona esterna del sito, sotto le impalcature vicino al 4° sigillo → stessa procedura → memorizza il terzo simbolo</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span>La Lastra Apothicon brillerà intensamente: tutti e tre i simboli cosmici sono stati assorbiti</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">05</span>Torna all'altare del tempio e inserisci la <strong>Lastra carica</strong> nella cavità</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">06</span>Dialogo dei personaggi → si apre la <strong>porta sigillata</strong> dietro l'altare → accesso alla Camera di Xel'tharoth</li>
+    </ul>
+    <div class="tip-box arcane" data-label="⊗ segreto ⊗">
+      I simboli delle visioni rappresentano le costellazioni del pianeta degli Apothicon. Nella Boss Fight questi stessi simboli appariranno brevemente per indicare il punto debole del boss — riconoscerli in anticipo ti darà un vantaggio reale.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- PANEL 6 — BOSS FIGHT                           -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div id="panel-6" class="panel">
+    <div class="step-header">
+      <div class="step-label">⟁ Step VI — Finale ⟁</div>
+      <h3>Boss Fight — Xel'tharoth</h3>
+    </div>
+    <div class="setup-grid">
+      <div class="setup-card">
+        <div class="sc-label">Arma</div>
+        <div class="sc-val">PaP Liv.3 Leggendaria</div>
+      </div>
+      <div class="setup-card">
+        <div class="sc-label">Mod Munizioni</div>
+        <div class="sc-val">Cavo Inerte</div>
+      </div>
+      <div class="setup-card">
+        <div class="sc-label">Oggetto Chiave</div>
+        <div class="sc-val">Elicottero d'Assalto</div>
+      </div>
+      <div class="setup-card">
+        <div class="sc-label">GobbleGum</div>
+        <div class="sc-val">Indifferenza + Schermatura d'Etere</div>
+      </div>
+    </div>
+
+    <div class="phase-grid">
+      <div class="phase-card">
+        <h4>⬡ Fase I — L'Occhio si Apre</h4>
+        <p>Xel'tharoth attacca con <strong>tentacoli cosmici</strong> che emergono casualmente dal pavimento. Il punto debole è l'<strong>occhio giallo centrale</strong>, visibile solo al termine di ogni ciclo di attacchi. Evita i tentacoli e concentra tutto il fuoco sull'occhio appena si apre.</p>
+      </div>
+      <div class="phase-card">
+        <h4>⬡ Fase II — La Pioggia Cosmica (25% vita tolto)</h4>
+        <p>Cadono dall'alto <strong>frammenti di roccia cosmica</strong> che esplodono all'impatto con il suolo. Compaiono anche zombie ordinari. La meccanica dell'occhio non cambia — continua a sparare ogni volta che si apre.</p>
+      </div>
+      <div class="phase-card">
+        <h4>⬡ Fase III — Il Secondo Occhio (50% vita tolto)</h4>
+        <p>Compaiono <strong>due occhi</strong>: giallo (punto debole reale) e rosso (trappola). <span class="tag red">NON SPARARE</span> all'occhio rosso — attiva un contrattacco che ti rallenta drasticamente. In questa fase arrivano anche i <strong>Custodi degli Scavi</strong>: eliminali con priorità prima di tornare sull'occhio.</p>
+      </div>
+      <div class="phase-card danger-phase">
+        <h4>⬡ Fase IV — La Carica del Vuoto (75% vita tolto)</h4>
+        <p>Xel'tharoth inizia a caricare una <strong>sfera cosmica devastante</strong>. Devi interrompere la carica sparando intensamente all'occhio giallo entro pochi secondi. Fallire equivale a un <span class="tag red">GAME OVER</span> istantaneo per tutti. È qui che entrano in gioco <strong>Elicottero d'Assalto</strong> e <strong>Indifferenza</strong>.</p>
+      </div>
+    </div>
+
+    <ul class="task-list" id="tasks-6">
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">01</span>Interagisci con il portale dietro l'altare per accedere alla Camera di Xel'tharoth — assicurati di avere tutto il loadout pronto prima di farlo</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">02</span><span class="tag">FASE I</span> Evita i tentacoli dal pavimento → spara all'<strong>occhio giallo</strong> ogni volta che si apre a fine ciclo</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">03</span><span class="tag">FASE II</span> Attenzione alle rocce in caduta → stessa meccanica dell'occhio + gestione zombie</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">04</span><span class="tag">FASE III</span> Distingui occhio <strong>giallo</strong> (danno) da <strong>rosso</strong> (penalità) → priorità ai <strong>Custodi degli Scavi</strong></li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">05</span><span class="tag red">FASE IV</span> Vedi la sfera caricarsi? <strong>Interrompi immediatamente</strong> sparando all'occhio giallo — hai pochi secondi</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">06</span>Attiva <strong>Indifferenza</strong> → chiama l'<strong>Elicottero d'Assalto</strong> (toglie circa il 20% della vita con un singolo utilizzo)</li>
+      <li onclick="toggleTask(this)"><div class="task-check"></div><span class="task-num">07</span>Continua il ciclo — occhio giallo ad ogni apertura — fino all'eliminazione definitiva di Xel'tharoth</li>
+    </ul>
+    <div class="tip-box danger" data-label="⊗ game over ⊗">
+      La sfera cosmica della Fase IV non perdona. Se non viene interrotta in tempo, tutti i giocatori vengono abbattuti istantaneamente. Tieniti sempre pronto a reagire senza aspettare la mossa degli altri.
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="divider">⧖ ✦ ⊗ ✦ ⧗</div>
+  <div class="footer">
+    ⟁ THE EXCAVATION — EASTER EGG — BLACK OPS 6 ZOMBIES ⟁<br>
+    <span style="font-style:italic; opacity:.6; font-family:'IM Fell English', serif; font-size:11px; letter-spacing:1px;">
+      La cutscene finale non verrà svelata in questo documento
+    </span>
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+var totalTasks = 0, doneTasks = 0;
+function countAll() {
+  var all = document.querySelectorAll('.task-list li');
+  totalTasks = all.length;
+  doneTasks = document.querySelectorAll('.task-list li.done').length;
+  updateProgress();
+}
+function updateProgress() {
+  var pct = totalTasks > 0 ? Math.round(doneTasks / totalTasks * 100) : 0;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = doneTasks + ' / ' + totalTasks + ' obiettivi completati';
+}
+function toggleTask(el) {
+  el.classList.toggle('done');
+  var check = el.querySelector('.task-check');
+  check.textContent = el.classList.contains('done') ? '✓' : '';
+  doneTasks = document.querySelectorAll('.task-list li.done').length;
+  updateProgress();
+}
+function showPanel(idx) {
+  document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('panel-' + idx).classList.add('active');
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+}
+countAll();
+</script>
+</body>
+</html>
