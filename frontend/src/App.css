@@ -8,8 +8,8 @@
   overflow: hidden;
 }
 
-/* ── NAVBAR ──────────────────────────────────────────────── */
-.hub-nav {
+/* ── TOP BAR ─────────────────────────────────────────────── */
+.hub-topbar {
   height: 48px;
   flex-shrink: 0;
   background: #111811;
@@ -17,27 +17,54 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   padding: 0 16px;
   position: relative;
+  z-index: 10;
 }
 
-.hub-nav__brand {
+.hub-topbar--open {
+  justify-content: center;
+}
+
+/* ── BACK BUTTON ─────────────────────────────────────────── */
+.hub-back-btn {
   position: absolute;
-  left: 16px;
-  font-size: 10px;
-  letter-spacing: 3px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid #1f2f1f;
   color: #5a7a5a;
+  padding: 4px 12px 4px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  pointer-events: none;
+  transition: border-color 0.2s, color 0.2s;
 }
 
-.hub-nav__buttons {
+.hub-back-btn:hover {
+  border-color: #3dff6e;
+  color: #3dff6e;
+}
+
+/* ── MAP BUTTONS ─────────────────────────────────────────── */
+.hub-map-buttons {
   display: flex;
   gap: 8px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ── BUTTONS ─────────────────────────────────────────────── */
+.hub-map-buttons--center {
+  /* When centered on hero screen, buttons are in the topbar but visually centered */
+}
+
+.hub-map-buttons--top {
+  /* Buttons stay in topbar when map is open */
+}
+
 .hub-btn {
   background: #0a0e0a;
   border: 1px solid #1f2f1f;
@@ -65,17 +92,26 @@
   color: #3dff6e;
 }
 
-/* ── PLACEHOLDER ─────────────────────────────────────────── */
-.hub-placeholder {
+/* ── HERO (initial centered screen) ──────────────────────── */
+.hub-hero {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
+  animation: fadeIn 0.4s ease-out;
 }
 
-.hub-placeholder__text {
+.hub-hero__title {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #5a7a5a;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.hub-hero__sub {
   font-size: 18px;
   letter-spacing: 6px;
   color: #1a7a35;
@@ -83,14 +119,7 @@
   align-items: center;
 }
 
-.hub-placeholder__sub {
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #5a7a5a;
-  text-transform: uppercase;
-}
-
-.hub-placeholder__cursor {
+.hub-hero__cursor {
   display: inline-block;
   width: 10px;
   height: 17px;
@@ -102,7 +131,118 @@
 
 @keyframes blink {
   0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
+  50%      { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── BODY (sidebar + content) ────────────────────────────── */
+.hub-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SIDEBAR (1/5 of screen) ─────────────────────────────── */
+.hub-sidebar {
+  width: 20%;
+  min-width: 180px;
+  max-width: 280px;
+  background: #111811;
+  border-right: 1px solid #1f2f1f;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.hub-sidebar__map-name {
+  padding: 16px 16px 12px;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #3dff6e;
+  text-transform: uppercase;
+  border-bottom: 1px solid #1f2f1f;
+  font-weight: normal;
+}
+
+.hub-sidebar__steps {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+}
+
+/* ── STEP BUTTONS ────────────────────────────────────────── */
+.hub-step-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  color: #5a7a5a;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+  transition: all 0.15s;
+  letter-spacing: 1px;
+}
+
+.hub-step-btn:hover {
+  background: rgba(61, 255, 110, 0.04);
+  color: #c8e8c8;
+  border-left-color: #1a7a35;
+}
+
+.hub-step-btn--active {
+  background: rgba(61, 255, 110, 0.08);
+  color: #3dff6e;
+  border-left-color: #3dff6e;
+}
+
+.hub-step-btn__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #1a7a35;
+  border: 1px solid #1f2f1f;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.hub-step-btn--active .hub-step-btn__num {
+  border-color: #3dff6e;
+  color: #3dff6e;
+}
+
+.hub-step-btn__name {
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── CONTENT AREA (4/5 of screen) ────────────────────────── */
+.hub-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
 }
 
 /* ── IFRAME ──────────────────────────────────────────────── */
